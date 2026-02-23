@@ -1,0 +1,193 @@
+<div class="page">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <div class="brand__icon" aria-hidden="true">
+          <span class="material-symbols-outlined">extension</span>
+        </div>
+        <h1 class="brand__title">Memory Match</h1>
+      </div>
+
+      <div class="topbar__actions">
+        <div class="score-pill" aria-label="High score">
+          <span class="material-symbols-outlined score-pill__icon"
+            >military_tech</span
+          >
+          <span class="score-pill__text"
+            >High Score: {{ highScore | number }}</span
+          >
+        </div>
+
+        <button class="icon-btn" type="button" aria-label="Profile">
+          <span class="material-symbols-outlined">person</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="preview" aria-label="Preview">
+      <div class="preview__wrap glass-card">
+        <div class="preview__grid">
+          <div class="preview-card preview-card--primary">
+            <span class="material-symbols-outlined">star</span>
+          </div>
+
+          <div class="preview-card preview-card--back" aria-hidden="true">
+            <div class="preview-card__dot"></div>
+          </div>
+
+          <div class="preview-card preview-card--primary">
+            <span class="material-symbols-outlined">bolt</span>
+          </div>
+
+          <div class="preview-card preview-card--back" aria-hidden="true">
+            <div class="preview-card__dot"></div>
+          </div>
+
+          <div class="preview-card preview-card--soft">
+            <span class="material-symbols-outlined">favorite</span>
+          </div>
+
+          <div class="preview-card preview-card--back" aria-hidden="true">
+            <div class="preview-card__dot"></div>
+          </div>
+        </div>
+
+        <div class="preview__glow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="hero" aria-label="Home actions">
+      <div class="hero__text">
+        <h2 class="hero__title">
+          Sharpen Your <span class="primary">Mind</span>
+        </h2>
+        <p class="hero__subtitle">
+          Train your brain with a fast-paced matching challenge. Test your speed
+          and precision.
+        </p>
+      </div>
+
+      <div class="cta">
+        <button
+          class="btn btn--primary btn--xl"
+          type="button"
+          (click)="playNow()"
+        >
+          <span class="material-symbols-outlined">play_arrow</span>
+          Play Now
+        </button>
+
+        <div class="cta__row">
+          <button class="btn btn--secondary" type="button" routerLink="/rules">
+            <span class="material-symbols-outlined">menu_book</span>
+            Rules
+          </button>
+
+          <button
+            class="btn btn--secondary"
+            type="button"
+            (click)="openSettings()"
+          >
+            <span class="material-symbols-outlined">settings</span>
+            Settings
+          </button>
+        </div>
+      </div>
+
+      <div class="card glass-card">
+        <div class="card__header">
+          <span class="material-symbols-outlined">tune</span>
+          <h3>Quick Settings</h3>
+        </div>
+
+        <div class="block">
+          <div class="label">DIFFICULTY</div>
+
+          <div class="segmented" role="tablist" aria-label="Difficulty">
+            <button
+              type="button"
+              class="segmented__btn"
+              [class.is-active]="difficulty === 'easy'"
+              (click)="setDifficulty('easy')"
+            >
+              Easy
+            </button>
+            <button
+              type="button"
+              class="segmented__btn"
+              [class.is-active]="difficulty === 'medium'"
+              (click)="setDifficulty('medium')"
+            >
+              Medium
+            </button>
+            <button
+              type="button"
+              class="segmented__btn"
+              [class.is-active]="difficulty === 'hard'"
+              (click)="setDifficulty('hard')"
+            >
+              Hard
+            </button>
+            <button
+              type="button"
+              class="segmented__btn"
+              [class.is-active]="difficulty === 'expert'"
+              (click)="setDifficulty('expert')"
+            >
+              Expert
+            </button>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <div class="toggle">
+            <div class="toggle__left">
+              <span class="material-symbols-outlined">timer</span>
+              <span>Timer</span>
+            </div>
+
+            <label class="switch">
+              <input
+                type="checkbox"
+                [checked]="timerEnabled"
+                (change)="toggleTimer()"
+              />
+              <span class="switch__track" aria-hidden="true"></span>
+              <span class="switch__thumb" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="toggle">
+            <div class="toggle__left">
+              <span class="material-symbols-outlined">volume_up</span>
+              <span>Sound</span>
+            </div>
+
+            <label class="switch">
+              <input
+                type="checkbox"
+                [checked]="soundEnabled"
+                (change)="toggleSound()"
+              />
+              <span class="switch__track" aria-hidden="true"></span>
+              <span class="switch__thumb" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+
+        <p class="settings-summary">
+          Current settings: <b>{{ difficultyLabel }}</b
+          >, Timer <b>{{ timerEnabled ? "ON" : "OFF" }}</b
+          >, Sound <b>{{ soundEnabled ? "ON" : "OFF" }}</b>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob blob--tl"></div>
+    <div class="blob blob--br"></div>
+  </div>
+</div>
