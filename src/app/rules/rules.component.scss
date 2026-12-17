@@ -1,3 +1,5 @@
+@use '../card';
+
 :host {
   display: block;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -77,24 +79,8 @@
   gap: var(--space);
 }
 
-.step-card,
-.score-card {
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-
-  &:hover {
-    border-color: rgba(var(--accent-rgb), 0.5);
-    transform: translateY(-2px);
-    box-shadow: 0 18px 45px rgba(var(--accent-rgb), 0.08);
-  }
-}
-
-.step-card:hover .step-card__icon,
-.score-card:hover .score-card__badge {
-  background: var(--primary);
-  color: var(--on-accent);
-}
-
 .step-card {
+  @include card.interactive('.step-card__icon');
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.03);
   border-radius: 16px;
@@ -108,11 +94,6 @@
     width: 40px;
     height: 40px;
     border-radius: 999px;
-    display: grid;
-    place-items: center;
-    background: rgba(var(--accent-rgb), 0.12);
-    color: var(--highlight);
-    transition: background 200ms ease, color 200ms ease;
 
     .material-symbols-outlined {
       font-size: 24px;
@@ -174,6 +155,7 @@
 }
 
 .score-card {
+  @include card.interactive('.score-card__badge');
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.03);
   border-radius: 14px;
@@ -191,11 +173,6 @@
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    display: grid;
-    place-items: center;
-    background: rgba(var(--accent-rgb), 0.12);
-    color: var(--highlight);
-    transition: background 200ms ease, color 200ms ease;
   }
 
   &__title {

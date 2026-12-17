@@ -3,7 +3,7 @@
   <strong>Memory Match</strong>
   <button (click)="restart()">Restart</button>
 </header>
-<main>
+<main [style.--cols]="level.cols" [style.--rows]="level.rows">
   <div class="stats">
     <strong>{{ level.label }}</strong>
     @if (previewing) {
@@ -22,7 +22,7 @@
       <button (click)="restart()">Play again</button>
     </section>
   } @else {
-    <div class="board" [style.--cols]="level.cols" [style.--rows]="level.rows">
+    <div class="board">
       @for (card of cards; track card) {
         <button class="card" [class.open]="card.open" [class.matched]="card.matched"
           [attr.aria-label]="'Card ' + ($index + 1) + (card.open ? ' ' + card.symbol : ', hidden') + (card.matched ? ', matched' : '')"
