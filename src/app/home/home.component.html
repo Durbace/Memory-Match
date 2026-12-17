@@ -8,15 +8,9 @@
         <h1 class="brand__title">Memory Match</h1>
       </div>
 
-      <div class="topbar__actions">
-        <div class="score-pill" aria-label="High score">
-          <span class="material-symbols-outlined score-pill__icon"
-            >military_tech</span
-          >
-          <span class="score-pill__text"
-            >High Score: {{ highScore | number }}</span
-          >
-        </div>
+      <div class="score-pill" aria-label="High score">
+        <span class="material-symbols-outlined score-pill__icon">military_tech</span>
+        <span class="score-pill__text">High Score: {{ highScore | number }}</span>
       </div>
     </div>
   </header>
@@ -66,11 +60,7 @@
       </div>
 
       <div class="cta">
-        <button
-          class="btn btn--primary btn--xl"
-          type="button"
-          (click)="playNow()"
-        >
+        <button class="btn btn--primary btn--xl" type="button" (click)="playNow()">
           <span class="material-symbols-outlined">play_arrow</span>
           Play Now
         </button>
@@ -81,11 +71,7 @@
             Rules
           </button>
 
-          <button
-            class="btn btn--secondary"
-            type="button"
-            (click)="openSettings()"
-          >
+          <button class="btn btn--secondary" type="button" (click)="openSettings()">
             <span class="material-symbols-outlined">settings</span>
             Settings
           </button>
@@ -102,36 +88,20 @@
           <div class="label">DIFFICULTY</div>
 
           <div class="segmented" role="tablist" aria-label="Difficulty">
-            <button
-              type="button"
-              class="segmented__btn"
-              [class.is-active]="difficulty === 'easy'"
-              (click)="setDifficulty('easy')"
-            >
+            <button type="button" class="segmented__btn" [class.is-active]="difficulty === 'easy'"
+              (click)="setDifficulty('easy')">
               Easy
             </button>
-            <button
-              type="button"
-              class="segmented__btn"
-              [class.is-active]="difficulty === 'medium'"
-              (click)="setDifficulty('medium')"
-            >
+            <button type="button" class="segmented__btn" [class.is-active]="difficulty === 'medium'"
+              (click)="setDifficulty('medium')">
               Medium
             </button>
-            <button
-              type="button"
-              class="segmented__btn"
-              [class.is-active]="difficulty === 'hard'"
-              (click)="setDifficulty('hard')"
-            >
+            <button type="button" class="segmented__btn" [class.is-active]="difficulty === 'hard'"
+              (click)="setDifficulty('hard')">
               Hard
             </button>
-            <button
-              type="button"
-              class="segmented__btn"
-              [class.is-active]="difficulty === 'expert'"
-              (click)="setDifficulty('expert')"
-            >
+            <button type="button" class="segmented__btn" [class.is-active]="difficulty === 'expert'"
+              (click)="setDifficulty('expert')">
               Expert
             </button>
           </div>
@@ -145,11 +115,7 @@
             </div>
 
             <label class="switch">
-              <input
-                type="checkbox"
-                [checked]="timerEnabled"
-                (change)="toggleTimer()"
-              />
+              <input type="checkbox" [checked]="timerEnabled" (change)="toggleTimer()" />
               <span class="switch__track" aria-hidden="true"></span>
               <span class="switch__thumb" aria-hidden="true"></span>
             </label>
@@ -162,11 +128,7 @@
             </div>
 
             <label class="switch">
-              <input
-                type="checkbox"
-                [checked]="soundEnabled"
-                (change)="toggleSound()"
-              />
+              <input type="checkbox" [checked]="soundEnabled" (change)="toggleSound()" />
               <span class="switch__track" aria-hidden="true"></span>
               <span class="switch__thumb" aria-hidden="true"></span>
             </label>
@@ -174,9 +136,8 @@
         </div>
 
         <p class="settings-summary">
-          Current settings: <b>{{ difficultyLabel }}</b
-          >, Timer <b>{{ timerEnabled ? "ON" : "OFF" }}</b
-          >, Effects <b>{{ soundEnabled ? "ON" : "OFF" }}</b>
+          Current settings: <b>{{ difficultyLabel }}</b>, Timer <b>{{ timerEnabled ? "ON" : "OFF" }}</b>, Effects <b>{{
+            soundEnabled ? "ON" : "OFF" }}</b>
         </p>
       </div>
     </section>

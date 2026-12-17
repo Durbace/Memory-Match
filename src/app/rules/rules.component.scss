@@ -266,13 +266,33 @@
 }
 
 @media (min-width: 768px) and (max-height: 820px) {
-  .step-card__text, .score-card__text { line-height: 1.4; }
-  .score-card__head { margin-bottom: 5px; }
-  .score-card__badge { width: 32px; height: 32px; }
+
+  .step-card__text,
+  .score-card__text {
+    line-height: 1.4;
+  }
+
+  .score-card__head {
+    margin-bottom: 5px;
+  }
+
+  .score-card__badge {
+    width: 32px;
+    height: 32px;
+  }
 }
 
 @media (max-width: 900px) {
-  .page { --space: clamp(12px, 2dvh, 16px); }
-  .step-card__title { font-size: 21px; }
-  .step-card__icon { width: 34px; height: 34px; }
+  .page {
+    --space: clamp(12px, 2dvh, 16px);
+  }
+
+  .step-card__title {
+    font-size: 21px;
+  }
+
+  .step-card__icon {
+    width: 34px;
+    height: 34px;
+  }
 }

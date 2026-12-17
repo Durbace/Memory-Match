@@ -14,13 +14,18 @@ app-root {
   display: block;
   min-height: 100%;
 }
+
 :root {
   --bg: color-mix(in srgb, var(--accent, #137fec) 5%, #10141a);
 }
 
-html.reduced-motion { --card-lift: 0px; }
+html.reduced-motion {
+  --card-lift: 0px;
+}
 
-html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::after {
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
   transition: none !important;
   animation: none !important;
 }

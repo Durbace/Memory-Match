@@ -4,7 +4,8 @@
 </header>
 <main>
   <h1>Settings</h1>
-  <p role="status">{{ settings.saved ? 'Changes are saved automatically on this device.' : 'Storage unavailable. Changes apply to this session only.' }}</p>
+  <p role="status">{{ settings.saved ? 'Changes are saved automatically on this device.' : 'Storage unavailable. Changes
+    apply to this session only.' }}</p>
   <div class="panels">
     <section>
       <h2><span class="material-symbols-outlined" aria-hidden="true">graphic_eq</span> Audio</h2>
@@ -17,7 +18,8 @@
         <output>{{ p.musicVolume }}%</output>
       </div>
       <label>Sound effects
-        <input type="checkbox" role="switch" [checked]="p.effects" (change)="settings.update({ effects: !p.effects }); settings.effect(660)">
+        <input type="checkbox" role="switch" [checked]="p.effects"
+          (change)="settings.update({ effects: !p.effects }); settings.effect(660)">
       </label>
       <div class="volume">
         <input type="range" aria-label="Effects volume" [value]="p.effectsVolume" [disabled]="!p.effects"
@@ -29,8 +31,8 @@
       <h2><span class="material-symbols-outlined" aria-hidden="true">palette</span> Appearance</h2>
       <div class="colors">
         @for (color of colors; track color[1]) {
-          <button [style.background]="color[1]" [attr.aria-label]="color[0]" [title]="color[0]"
-            [attr.aria-pressed]="color[1] === p.color" (click)="settings.update({ color: color[1] })"></button>
+        <button [style.background]="color[1]" [attr.aria-label]="color[0]" [title]="color[0]"
+          [attr.aria-pressed]="color[1] === p.color" (click)="settings.update({ color: color[1] })"></button>
         }
       </div>
       <label>Custom color
@@ -47,13 +49,15 @@
         <input type="checkbox" role="switch" [checked]="p.timer" (change)="settings.update({ timer: !p.timer })">
       </label>
       <label>Show cards at start
-        <input type="checkbox" role="switch" aria-describedby="preview-info" [checked]="p.preview" (change)="settings.update({ preview: !p.preview })">
+        <input type="checkbox" role="switch" aria-describedby="preview-info" [checked]="p.preview"
+          (change)="settings.update({ preview: !p.preview })">
       </label>
       <p id="preview-info">Easy 5s · Medium 3s · Hard 1.5s · Expert off</p>
       <h3 id="speed-title">Mismatch delay</h3>
       <div class="speeds" role="group" aria-labelledby="speed-title" aria-describedby="speed-info">
         @for (speed of speeds; track speed.ms) {
-          <button [attr.aria-pressed]="p.reveal === speed.ms" (click)="settings.update({ reveal: speed.ms })">{{ speed.label }}</button>
+        <button [attr.aria-pressed]="p.reveal === speed.ms" (click)="settings.update({ reveal: speed.ms })">{{
+          speed.label }}</button>
         }
       </div>
       <p id="speed-info">How long unmatched cards stay visible.</p>

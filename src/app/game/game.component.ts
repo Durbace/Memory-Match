@@ -55,7 +55,7 @@ export class GameComponent implements OnDestroy {
     this.moves = this.pairs = this.seconds = 0;
     const faces = symbols.slice(0, this.total);
     this.previewSeconds = this.settings.prefs.preview ? this.level.previewMs / 1000 : 0;
-    this.cards = [...faces, ...faces].map(symbol => ({symbol, open: this.previewing, matched: false}));
+    this.cards = [...faces, ...faces].map(symbol => ({ symbol, open: this.previewing, matched: false }));
     for (let i = this.cards.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [this.cards[i], this.cards[j]] = [this.cards[j], this.cards[i]];

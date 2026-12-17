@@ -10,7 +10,8 @@
     transition: background-color 200ms ease, color 200ms ease;
   }
 
-  &:hover, &:has(:focus-visible) {
+  &:hover,
+  &:has(:focus-visible) {
     background-color: color-mix(in srgb, var(--accent) 12%, #202b36);
     border-color: var(--highlight);
     box-shadow: 0 8px 26px rgba(var(--accent-rgb), 0.18);

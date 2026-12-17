@@ -10,7 +10,19 @@
   background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), .16), transparent 75%), var(--bg);
   font: 16px/1.5 Inter, system-ui, sans-serif;
 
-  span { font-size: 48px; color: var(--highlight); }
-  h1 { margin: 12px 0 6px; font-size: 28px; }
-  p { max-width: 34ch; margin: 0; color: #bfccdc; }
+  span {
+    font-size: 48px;
+    color: var(--highlight);
+  }
+
+  h1 {
+    margin: 12px 0 6px;
+    font-size: 28px;
+  }
+
+  p {
+    max-width: 34ch;
+    margin: 0;
+    color: #bfccdc;
+  }
 }
