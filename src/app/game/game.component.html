@@ -1,0 +1,35 @@
+﻿<header>
+  <a routerLink="/"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Home</a>
+  <strong>Memory Match</strong>
+  <button (click)="restart()">Restart</button>
+</header>
+<main>
+  <div class="stats">
+    <strong>{{ level.label }}</strong>
+    @if (previewing) {
+      <span>Memorize the cards · <b role="timer">{{ previewSeconds }}s</b></span>
+    } @else {
+      <span>Moves <b>{{ moves }}</b></span>
+      <span>Pairs <b>{{ pairs }}/{{ total }}</b></span>
+      @if (timed) { <b>{{ time }}</b> }
+    }
+  </div>
+  @if (pairs === total) {
+    <section aria-live="polite">
+      <div class="material-symbols-outlined star" aria-hidden="true">star</div>
+      <h1>All pairs found!</h1>
+      <p>{{ score }} points · {{ moves }} moves @if (timed) { · {{ time }} }</p>
+      <button (click)="restart()">Play again</button>
+    </section>
+  } @else {
+    <div class="board" [style.--cols]="level.cols" [style.--rows]="level.rows">
+      @for (card of cards; track card) {
+        <button class="card" [class.open]="card.open" [class.matched]="card.matched"
+          [attr.aria-label]="'Card ' + ($index + 1) + (card.open ? ' ' + card.symbol : ', hidden') + (card.matched ? ', matched' : '')"
+          [disabled]="previewing || card.matched" (click)="flip(card)">
+          <span class="material-symbols-outlined" aria-hidden="true">{{ card.open ? card.symbol : 'question_mark' }}</span>
+        </button>
+      }
+    </div>
+  }
+</main>

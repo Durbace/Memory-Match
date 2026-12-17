@@ -1,1 +1,9 @@
-<router-outlet></router-outlet>
+@if (showNotice()) {
+  <main class="notice">
+    <span class="material-symbols-outlined" aria-hidden="true">desktop_windows</span>
+    <h1>Memory Match</h1>
+    <p>To play, open the game on a computer or tablet, or widen your browser window.</p>
+  </main>
+} @else {
+  <router-outlet></router-outlet>
+}

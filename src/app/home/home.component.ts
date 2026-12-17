@@ -1,15 +1,9 @@
+import { SettingsService } from '../settings.service';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
-type DifficultyKey = 'easy' | 'medium' | 'hard' | 'expert';
-
-const DIFFICULTY_PRESETS: Record<DifficultyKey, { label: string; cols: number; rows: number }> = {
-  easy: { label: 'Easy', cols: 4, rows: 3 },
-  medium: { label: 'Medium', cols: 4, rows: 4 },
-  hard: { label: 'Hard', cols: 6, rows: 4 },
-  expert: { label: 'Expert', cols: 6, rows: 6 },
-};
+import { DifficultyKey, DIFFICULTY_PRESETS } from '../difficulty';
 
 @Component({
   selector: 'app-home',
@@ -19,41 +13,33 @@ const DIFFICULTY_PRESETS: Record<DifficultyKey, { label: string; cols: number; r
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
+  private settings = inject(SettingsService);
   private router = inject(Router);
 
-  highScore = 2840;
+  highScore = Number(localStorage.getItem('memoryMatch.best')) || 0;
 
-  difficulty: DifficultyKey = 'easy';
-  timerEnabled = true;
-  soundEnabled = true;
+  get difficulty() { return this.settings.prefs.difficulty; }
+  get timerEnabled() { return this.settings.prefs.timer; }
+  get soundEnabled() { return this.settings.prefs.effects; }
 
   get difficultyLabel() {
     return DIFFICULTY_PRESETS[this.difficulty].label;
   }
 
   setDifficulty(key: DifficultyKey) {
-    this.difficulty = key;
+    this.settings.update({ difficulty: key });
   }
 
   toggleTimer() {
-    this.timerEnabled = !this.timerEnabled;
+    this.settings.update({ timer: !this.timerEnabled });
   }
 
   toggleSound() {
-    this.soundEnabled = !this.soundEnabled;
+    this.settings.update({ effects: !this.soundEnabled });
   }
 
   playNow() {
-    const preset = DIFFICULTY_PRESETS[this.difficulty];
-    this.router.navigate(['/game'], {
-      queryParams: {
-        d: this.difficulty,
-        cols: preset.cols,
-        rows: preset.rows,
-        timer: this.timerEnabled ? 1 : 0,
-        sound: this.soundEnabled ? 1 : 0,
-      },
-    });
+    this.router.navigate(['/game'], { queryParams: { d: this.difficulty } });
   }
 
   goRules() {

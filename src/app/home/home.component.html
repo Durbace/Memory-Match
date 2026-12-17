@@ -17,10 +17,6 @@
             >High Score: {{ highScore | number }}</span
           >
         </div>
-
-        <button class="icon-btn" type="button" aria-label="Profile">
-          <span class="material-symbols-outlined">person</span>
-        </button>
       </div>
     </div>
   </header>
@@ -162,7 +158,7 @@
           <div class="toggle">
             <div class="toggle__left">
               <span class="material-symbols-outlined">volume_up</span>
-              <span>Sound</span>
+              <span>Effects</span>
             </div>
 
             <label class="switch">
@@ -180,7 +176,7 @@
         <p class="settings-summary">
           Current settings: <b>{{ difficultyLabel }}</b
           >, Timer <b>{{ timerEnabled ? "ON" : "OFF" }}</b
-          >, Sound <b>{{ soundEnabled ? "ON" : "OFF" }}</b>
+          >, Effects <b>{{ soundEnabled ? "ON" : "OFF" }}</b>
         </p>
       </div>
     </section>

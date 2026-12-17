@@ -1,10 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 type Step = {
   icon: string;
-  step: string;
   title: string;
   text: string;
 };
@@ -18,7 +17,7 @@ type ScoreCard = {
 @Component({
   selector: 'app-rules',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './rules.component.html',
   styleUrl: './rules.component.scss',
 })
@@ -28,21 +27,18 @@ export class RulesComponent {
   steps: Step[] = [
     {
       icon: 'style',
-      step: 'STEP 01',
       title: 'Flip',
-      text: 'Click any two cards on the board to reveal their hidden symbols. Memorize their positions!',
+      text: 'Turn over two cards and remember where each symbol is.',
     },
     {
       icon: 'match_word',
-      step: 'STEP 02',
       title: 'Match',
-      text: 'Find two identical cards. Once matched, they will stay face up or disappear from the board.',
+      text: 'Matching cards stay face up. The others flip back over.',
     },
     {
       icon: 'trophy',
-      step: 'STEP 03',
       title: 'Win',
-      text: 'Clear all cards to complete the level. Aim for the fastest time and the lowest move count!',
+      text: 'Find all the pairs in as few moves as possible.',
     },
   ];
 
@@ -65,9 +61,5 @@ export class RulesComponent {
 
   startGame() {
     this.router.navigate(['/game']);
-  }
-
-  viewScores() {
-    this.router.navigate(['/leaderboard']);
   }
 }

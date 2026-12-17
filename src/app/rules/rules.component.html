@@ -1,66 +1,32 @@
 <div class="page">
   <header class="topbar">
     <div class="topbar__inner">
-      <div class="brand">
-        <div class="brand__icon" aria-hidden="true">
-          <span class="material-symbols-outlined">extension</span>
-        </div>
-        <h2 class="brand__title">Memory Match</h2>
-      </div>
-
-      <div class="topbar__right">
-        <nav class="nav">
-          <a routerLink="/" class="nav__link">Home</a>
-          <a routerLink="/leaderboard" class="nav__link">Leaderboard</a>
-          <a routerLink="/settings" class="nav__link">Settings</a>
-        </nav>
-
-        <button
-          class="btn btn--primary btn--sm"
-          type="button"
-          (click)="startGame()"
-        >
-          Play Now
-        </button>
-      </div>
+      <button class="btn btn--secondary btn--sm" type="button" (click)="backToMenu()">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        Back to Menu
+      </button>
+      <button class="btn btn--primary btn--sm" type="button" (click)="startGame()">
+        Play Now
+      </button>
     </div>
   </header>
 
   <main class="content">
     <div class="container">
-      <div class="hero">
-        <div class="hero__left">
-          <div class="pill">Guide</div>
-
-          <h1 class="hero__title">How to Play</h1>
-          <p class="hero__subtitle">
-            Master the game of focus and memory with these simple steps.
-          </p>
-        </div>
-
-        <button
-          class="btn btn--secondary btn--sm hero__back"
-          type="button"
-          (click)="backToMenu()"
-        >
-          <span class="material-symbols-outlined">arrow_back</span>
-          Back to Menu
-        </button>
-      </div>
+      <header class="hero">
+        <h1 class="hero__title">How to Play</h1>
+        <p class="hero__subtitle">
+          Master the game of focus and memory with these simple steps.
+        </p>
+      </header>
 
       <section class="steps">
         <article class="step-card" *ngFor="let s of steps">
-          <div class="step-card__icon">
+          <div class="step-card__icon" aria-hidden="true">
             <span class="material-symbols-outlined">{{ s.icon }}</span>
           </div>
-
-          <div class="step-card__body">
-            <div class="step-card__meta">
-              <span class="step-card__step">{{ s.step }}</span>
-              <h2 class="step-card__title">{{ s.title }}</h2>
-            </div>
-            <p class="step-card__text">{{ s.text }}</p>
-          </div>
+          <h2 class="step-card__title">{{ s.title }}</h2>
+          <p class="step-card__text">{{ s.text }}</p>
         </article>
       </section>
 
@@ -85,43 +51,8 @@
           </div>
         </div>
       </section>
-
-      <section class="final">
-        <div class="final__text">
-          <h3 class="final__title">Ready to test your memory?</h3>
-          <p class="final__subtitle">
-            Join thousands of players and climb to the top of the hall of fame.
-          </p>
-        </div>
-
-        <div class="final__actions">
-          <button
-            class="btn btn--primary btn--lg"
-            type="button"
-            (click)="startGame()"
-          >
-            Start Game
-          </button>
-          <button
-            class="btn btn--outline btn--lg"
-            type="button"
-            (click)="viewScores()"
-          >
-            View Scores
-          </button>
-        </div>
-      </section>
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <p class="footer__copy">© 2024 Memory Match Game. Designed for focus.</p>
-      <div class="footer__links">
-        <a class="footer__link" href="#">Privacy Policy</a>
-        <a class="footer__link" href="#">Terms of Service</a>
-        <a class="footer__link" href="#">Contact Support</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="footer">&copy; 2026 dianadurbaca</footer>
 </div>
